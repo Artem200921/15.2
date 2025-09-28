@@ -1,25 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { ApiItem } from "./components/ApiItem";
+import { Api } from "./styles/Api";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends React.Component {
+  state = {
+    apiData: [],
+  };
+
+  getInfoFromApi = async () => {
+    try {
+      const response = await fetch(
+        "https://hn.algolia.com/api/v1/search?query=react"
+      );
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+
+  async componentDidMount() {
+    const data = await this.getInfoFromApi();
+    this.setState({ apiData: data && data.hits ? data.hits : [] });
+  }
+
+  render() {
+    return (
+      <Api>
+        <ApiItem api={this.state.apiData} />
+      </Api>
+    );
+  }
 }
 
 export default App;
