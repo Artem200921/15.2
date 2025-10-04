@@ -1,9 +1,11 @@
 import React from "react";
 import { ApiList } from "../styles/ApiItem";
+import { Button } from "./Button";
 
 export class ApiItem extends React.Component {
   render() {
     const { api } = this.props;
+    const isLoading = !api || api.length === 0;
     return (
       <ApiList>
         {api.map((item) => (
@@ -15,6 +17,7 @@ export class ApiItem extends React.Component {
             </a>
           </li>
         ))}
+        {isLoading ? null : <Button loadMore={this.props.loadMore} />}
       </ApiList>
     );
   }
